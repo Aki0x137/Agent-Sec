@@ -20,13 +20,20 @@ profile.cov
 # Dependency directories (remove the comment below to include it)
 # vendor/
 
-# Go workspace file
-go.work
-go.work.sum
-
 # env file
 .env
+.env.local
 
 # Editor/IDE
 # .idea/
-# .vscode/
+.vscode/
+docs/
+# Local examples (reference clones, not part of the repo)
+examples/
+
+# Docker / local dev volumes
+localstack_data/
+postgres_data/
+openfga_data/
+temporal_data/
+.docker-data/

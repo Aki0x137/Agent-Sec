@@ -1,0 +1,66 @@
+# AgentSec Platform - local development stack
+#
+# Usage: make dev-up / make dev-down
+# Services: PostgreSQL (agentsec + openfga), OpenFGA, Temporal, LocalStack
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: agentsec
+      POSTGRES_PASSWORD: agentsec
+      POSTGRES_DB: agentsec
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations/agensec/001_init.up.sql:/docker-entrypoint-initdb.d/01_agentsec_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentsec -d agentsec"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  openfga:
+    image: openfga/go:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: run
+    environment:
+      OPENFGA_DATASTORE_ENGINE: postgres
+      OPENFGA_DATASTORE_URI: postgres://agentsec:agentsec@postgres:5432/agentsec?sslmode=disable
+      OPENFGA_HTTP_ADDR: 0.0.0.0:8080
+      OPENFGA_GRPC_ADDR: 0.0.0.0:8081
+    ports:
+      - 8080:8080
+      - 8081:8081
+
+  temporal:
+    image: temporalio/auto-setup:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: agentsec
+      DB_PWD: agentsec
+      DYNAMIC_CONFIG_FILE_PATH: config/dynamicconfig/development-sql.yaml
+    ports:
+      - 7233:7233
+      - 8233:8233
+
+  localstack:
+    image: localstack/localstack:latest
+    environment:
+      SERVICES: sts,secretsmanager,kms,dynamodb,s3
+      DEFAULT_REGION: ap-south-1
+    volumes:
+      - localstack_data:/var/lib/localstack
+
+volumes:
+  postgres_data:
+  openfga_data:
+  temporal_data:
+  localstack_data:

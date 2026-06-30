@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package agentsec.v1;
+
+option go_package = "github.com/Aki0x137/Agent-Sec/proto/agentsec/v1;agentsecv1";
+
+service IdentityService {
+    rpc ProvisionAgent(ProvisionAgentRequest) returns (ProvisionAgentResponse);
+    rpc RevokeAgent(RevokeAgentRequest) returns (RevokeAgentResponse);
+}
+
+message ProvisionAgentRequest {
+    string agent_id = 1;
+    string tenant_id = 2;
+    string manifest_json = 3;
+}
+
+message ProvisionAgentResponse {
+    string identity_token = 1;
+    string agent_subject = 2;
+}
+
+message RevokeAgentRequest {
+    string agent_id = 1;
+}
+
+message RevokeAgentResponse {
+    bool accepted = 1;
+}

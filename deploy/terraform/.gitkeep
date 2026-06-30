@@ -1,0 +1,2 @@
+# Terraform modules for IAM role, KMS Keys, Secret Manager, EKS OIDC, IRSA.
+# Phase 1: agentsec-agent-boundary permission boundary + per-agent role templates.

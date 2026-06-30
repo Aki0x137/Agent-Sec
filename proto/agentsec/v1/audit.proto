@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package agentsec.v1;
+
+option go_package = "github.com/Aki0x137/Agent-Sec/proto/agentsec/v1;agentsecv1";
+
+service AuditService {
+    rpc AppendEntry(AuditEntry) returns (AuditEntryResponse);
+}
+
+message AuditEntry {
+    string tenant_id = 1;
+    string agent_id = 2;
+    int64 event_time_unix = 3;
+    string decision = 4;
+    string event_type = 5;
+    string resource_id = 6;
+    string reason = 7;
+    string previous_hash = 8;
+    string row_hash = 9;
+}
+
+message AuditEntryResponse {
+    bool accepted = 1;
+}

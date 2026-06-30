@@ -1,0 +1,32 @@
+# --- Version Control ---
+.git
+.gitignore
+
+# --- Github / CI artefacts ---
+.github
+coverage*.out
+sonar-project.properties
+
+# --- Tooling / IDE ---
+.cursor
+.vscode
+.specify
+.golangci.yml
+.idea
+
+# --- Docs & examples ---
+# docs
+examples
+README.md
+
+# --- Infrastructure  / deploy manifests ---
+deploy
+migrations
+
+# --- Test files ---
+**/*_test.go
+**/testdata
+**/fixtures
+
+# --- Go tool artifacts ---
+**/vendor

@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package agentsec.v1;
+
+option go_package = "github.com/Aki0x137/Agent-Sec/proto/agentsec/v1;agentsecv1";
+
+service HITLService {
+    rpc RequestApproval(HITLRequest) returns (HITLResponse);
+    rpc GetApprovalStatus(HITLStatusRequest) returns (HITLStatusResponse);
+}
+
+message HITLRequest {
+    string agent_id = 1;
+    string tool = 2;
+    string resource_id = 3;
+    string request_payload_json = 4;
+}
+
+message HITLResponse {
+    string hitl_request_id = 1;
+    string status = 2;
+}
+
+message HITLStatusRequest {
+    string hitl_request_id = 1;
+}
+
+message HITLStatusResponse {
+    string status = 1;
+    string decision = 2;
+}

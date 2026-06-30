@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package agentsec.v1;
+
+option go_package = "github.com/Aki0x137/Agent-Sec/proto/agentsec/v1;agentsecv1";
+
+service GatewayService {
+    rpc CheckAuthz(AuthzCheckRequest) returns (AuthzCheckResponse);
+}
+
+message AuthzCheckRequest {
+    string agent_id = 1;
+    string tenant_id = 2;
+    string tool = 3;
+    string resource_id = 4;
+}
+
+message AuthzCheckResponse {
+    bool allowed = 1;
+    string reason = 2;
+}

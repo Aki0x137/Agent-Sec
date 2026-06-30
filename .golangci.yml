@@ -1,0 +1,90 @@
+# AgentSec Platform - golangci-lint configuration
+#
+# Security-focused linter set matching the constitution requirements:
+# - Fail-closed error handling (errcheck, wrapcheck)
+# - No secrets in code (gosec)
+# - No context propagation gaps (contextcheck)
+# - HTTP response body cleanup (bodyclose)
+# - Standard formatting (gofmt, goimports)
+
+version: "2"
+
+run:
+  timeout: 5m
+  go: '1.24'
+  # Run from each service directory; golangci-lint respects go.work
+  modules-download-mode: readonly
+
+linters:
+  enable:
+    # --- Correctness ---
+    - govet
+    - staticcheck
+    - errcheck
+    - ineffassign
+    - unused
+    - typecheck
+  
+    # --- Security ---
+    - gosec
+    - safesql
+    - bodyclose
+
+    # --- Code Quality ---
+    - gofmt
+    - goimports
+    - misspell
+    - gocyclo
+    - unconvert
+    - gocritic
+
+    # --- Context Propagation ---
+    - contextcheck
+
+  settings:
+    gosec:
+      includes:
+        - G101
+        - G103
+        - G104
+        - G201
+        - G202
+        - G304
+        - G401
+        - G402
+        - G403
+        - G404
+        - G501
+
+    errcheck:
+      check-type-assertions: true
+      check-blank: true
+
+    gocritic:
+      enabled-tags:
+        - performance
+        - diagnostic
+      disabled-checks:
+        - hugeParam
+
+    staticcheck:
+      checks: ["all", "-ST1000", "-ST1003", "-ST1016", "-ST1021", "-ST1022"]
+
+  exclusions:
+    rules:
+      - path: "_test\\.go"
+        linters:
+          - gosec
+          - errcheck
+    paths:
+      - "\\.pb\\.go"
+      - "mock_.*\\.go|.*_mock\\.go"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
