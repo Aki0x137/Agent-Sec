@@ -6,24 +6,46 @@ option go_package = "github.com/Aki0x137/Agent-Sec/proto/agentsec/v1;agentsecv1"
 
 service IdentityService {
     rpc ProvisionAgent(ProvisionAgentRequest) returns (ProvisionAgentResponse);
+    rpc RefreshAgent(RefreshAgentRequest) returns (RefreshAgentResponse);
     rpc RevokeAgent(RevokeAgentRequest) returns (RevokeAgentResponse);
 }
 
 message ProvisionAgentRequest {
     string agent_id = 1;
     string tenant_id = 2;
-    string manifest_json = 3;
+    string name = 3;
+    string version = 4;
+    string risk_tier = 5;
+    string manifest_json = 6;
 }
 
 message ProvisionAgentResponse {
     string identity_token = 1;
     string agent_subject = 2;
+    string iam_role_arn = 3;
+    string jti = 4;
+    int64 exp = 5;
+}
+
+message RefreshAgentRequest {
+    string agent_id = 1;
+    string tenant_id = 2;
+}
+
+message RefreshAgentResponse {
+    string identity_token = 1;
+    string jti = 2;
+    int64 exp = 3;
+    bool rotated = 4;
 }
 
 message RevokeAgentRequest {
     string agent_id = 1;
+    string jti = 2;
+    string revoked_by = 3;
 }
 
 message RevokeAgentResponse {
-    bool accepted = 1;
+    string jti = 1;
+    int64 revoked_at = 2;
 }

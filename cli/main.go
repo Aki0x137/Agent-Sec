@@ -31,23 +31,23 @@ func init() {
 var agentRegisterCmd = &cobra.Command{
 	Use:   "agent register",
 	Short: "Register an agent from a manifest file",
-	Run: func(_ *cobra.Command, _ []string) {
-		fmt.Println("not implemented")
+	RunE: func(_ *cobra.Command, _ []string) error {
+		return fmt.Errorf("not implemented")
 	},
 }
 
 var auditCmd = &cobra.Command{
 	Use:   "audit",
 	Short: "View audit trail for an agent",
-	Run: func(_ *cobra.Command, _ []string) {
-		fmt.Println("not implemented")
+	RunE: func(_ *cobra.Command, _ []string) error {
+		return fmt.Errorf("not implemented")
 	},
 }
 
 var hitlApproveCmd = &cobra.Command{
 	Use:   "hitl approve",
 	Short: "Approve a pending HITL request",
-	Run: func(_ *cobra.Command, _ []string) {
-		fmt.Println("not implemented")
+	RunE: func(_ *cobra.Command, _ []string) error {
+		return fmt.Errorf("not implemented")
 	},
 }
