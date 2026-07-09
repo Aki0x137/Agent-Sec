@@ -32,9 +32,9 @@ CREATE TABLE IF NOT EXISTS agentsec.agents (
     tenant_id TEXT NOT NULL,
     name TEXT NOT NULL,
     version TEXT NOT NULL,
-    risk_tier TEXT NOT NULL CHECK (risk_tier IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
+    risk_tier TEXT NOT NULL DEFAULT 'LOW' CHECK (risk_tier IN ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')),
     manifest_json JSONB NOT NULL,
-    status TEXT NOT NULL CHECK DEFAULT 'ACTIVE',
+    status TEXT NOT NULL DEFAULT 'ACTIVE',
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

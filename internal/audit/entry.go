@@ -16,13 +16,15 @@ const (
 
 // Entry is one append-only ledger row. Payload fields are metadata-only per DPDP scope.
 type Entry struct {
-	TenantID     types.TenantID
-	AgentID      types.AgentID
-	EventTime    time.Time
-	Decision     Decision
-	EventType    string
-	ResourceID   string
-	Reason       string
-	PreviousHash string
-	RowHash      string
+	TenantID      types.TenantID
+	AgentID       types.AgentID
+	EventTime     time.Time
+	Decision      Decision
+	EventType     string
+	ResourceID    string
+	Target        string
+	PipelineStage string
+	Reason        string
+	PreviousHash  string
+	RowHash       string
 }
